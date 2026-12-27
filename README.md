@@ -17,6 +17,26 @@ pnpm build:web      # static output in web/dist
 - Deploy the static build to any host (Pages, Vercel, Netlify, Nginx). GitHub Pages build/deploy is in `.github/workflows/web-pages.yml`; enable Pages with "GitHub Actions" as the source.
 - Single-process deploy: after `pnpm build:web`, `server` serves `web/dist` from the same origin as `/api`.
 
+## Screenshots
+
+Live at **https://noahisarider.github.io/ReLife/**, workbench at **https://noahisarider.github.io/ReLife/#/app** (built-in sample data, no backend required).
+
+![Re: Life showcase landing](docs/screenshots/showcase-hero.jpg)
+
+| 02 · Solution | 03 · Landscape |
+| --- | --- |
+| ![One list, three interlocking parts](docs/screenshots/showcase-solution.jpg) | ![Know the rivals, build the moat](docs/screenshots/showcase-landscape.jpg) |
+
+**Workbench**
+
+| Overview | Vault |
+| --- | --- |
+| ![Workbench overview](docs/screenshots/workbench-overview.jpg) | ![Vault](docs/screenshots/workbench-vault.jpg) |
+
+| Wills &amp; handover | Circle |
+| --- | --- |
+| ![Wills and handover](docs/screenshots/workbench-wills.jpg) | ![Circle](docs/screenshots/workbench-circle.jpg) |
+
 ## GitHub Actions
 
 GitHub Actions workflows and EAS mobile build configurations have been added. They can be used immediately after pushing to GitHub.
