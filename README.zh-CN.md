@@ -272,6 +272,23 @@ import { Screen } from '../../../components/Screen';
 
 # Expo App + Express.js
 
+## Web 端（可部署的 Re: Life 工作台）
+
+`web/` 是一个独立的 Vite + React + TypeScript + Tailwind 站点，用来替代 Expo 的浏览器端界面，内置示例数据，无需数据库即可运行。
+
+```bash
+pnpm install
+pnpm dev:web        # http://localhost:5183
+pnpm build:web      # 产物在 web/dist
+```
+
+- 展示页（提案 / 落地页）：`/`
+- 工作台：`/#/app`（概览、资产库、遗嘱与交接、亲友圈、设置）
+- 数据默认存 `localStorage`；在「设置 → 连接真实后端」填入地址即可同步 `GET /api/v1/assets|wills|contacts`
+- 可选环境变量：`VITE_BASE`（静态资源前缀，例如 `/ReLife/`）、`VITE_API_BASE`（默认后端地址）
+- 静态产物可部署到任意平台（Pages / Vercel / Netlify / Nginx）。GitHub Pages 的构建与部署见 `.github/workflows/web-pages.yml`，仓库 Settings → Pages 选择 "GitHub Actions" 即可
+- 单进程部署：执行 `pnpm build:web` 后，`server` 会同时托管 `web/dist` 与 `/api`
+
 ## GitHub Actions
 
 已添加 GitHub Actions 工作流与 EAS 移动端构建配置，上传到 GitHub 后可直接使用。

@@ -1,5 +1,8 @@
 import express from "express";
 import cors from "cors";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import assetsRouter from "./routes/assets.js";
 import willsRouter from "./routes/wills.js";
 import contactsRouter from "./routes/contacts.js";
@@ -21,6 +24,15 @@ app.get('/api/v1/health', (req, res) => {
 app.use('/api/v1/assets', assetsRouter);
 app.use('/api/v1/wills', willsRouter);
 app.use('/api/v1/contacts', contactsRouter);
+
+// 若已构建 web 端，则由同一进程托管静态站点，实现单服务部署
+const webDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web/dist');
+if (fs.existsSync(webDist)) {
+  app.use(express.static(webDist));
+  app.get(/^\/(?!api\/).*/, (_req, res) => {
+    res.sendFile(path.join(webDist, 'index.html'));
+  });
+}
 
 app.listen(port, () => {
   console.log(`Server listening at http://localhost:${port}/`);

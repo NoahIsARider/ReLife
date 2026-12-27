@@ -1,5 +1,22 @@
 # Expo App + Express.js
 
+## Web App (deployable Re: Life workbench)
+
+`web/` is a standalone Vite + React + TypeScript + Tailwind web client. It replaces the Expo screens for the browser and ships with built-in sample data, so it runs without a database.
+
+```bash
+pnpm install
+pnpm dev:web        # http://localhost:5183
+pnpm build:web      # static output in web/dist
+```
+
+- Showcase landing: `/`
+- Workbench: `/#/app` (overview, vault, wills, circle, settings)
+- Data persists in `localStorage`; connect a real backend under 设置 → 连接真实后端 (`GET /api/v1/assets|wills|contacts`).
+- Optional env vars: `VITE_BASE` (asset base path, e.g. `/ReLife/`) and `VITE_API_BASE` (default Express API origin).
+- Deploy the static build to any host (Pages, Vercel, Netlify, Nginx). GitHub Pages build/deploy is in `.github/workflows/web-pages.yml`; enable Pages with "GitHub Actions" as the source.
+- Single-process deploy: after `pnpm build:web`, `server` serves `web/dist` from the same origin as `/api`.
+
 ## GitHub Actions
 
 GitHub Actions workflows and EAS mobile build configurations have been added. They can be used immediately after pushing to GitHub.
