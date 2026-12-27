@@ -85,7 +85,7 @@
 }
 
 @layer components {
-  /* 背景柔光：奶油黄 → 珊瑚 → 玫瑰，低饱和弥散 */
+  /* Soft background glow: cream to coral to rose, low saturation, diffused */
   .aurora {
     position: fixed;
     inset: 0;

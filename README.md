@@ -12,7 +12,7 @@ pnpm build:web      # static output in web/dist
 
 - Showcase landing: `/`
 - Workbench: `/#/app` (overview, vault, wills, circle, settings)
-- Data persists in `localStorage`; connect a real backend under 设置 → 连接真实后端 (`GET /api/v1/assets|wills|contacts`).
+- Data persists in `localStorage`; connect a real backend under Settings → Connect a real backend (`GET /api/v1/assets|wills|contacts`).
 - Optional env vars: `VITE_BASE` (asset base path, e.g. `/ReLife/`) and `VITE_API_BASE` (default Express API origin).
 - Deploy the static build to any host (Pages, Vercel, Netlify, Nginx). GitHub Pages build/deploy is in `.github/workflows/web-pages.yml`; enable Pages with "GitHub Actions" as the source.
 - Single-process deploy: after `pnpm build:web`, `server` serves `web/dist` from the same origin as `/api`.

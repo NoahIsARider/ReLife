@@ -25,7 +25,7 @@ app.use('/api/v1/assets', assetsRouter);
 app.use('/api/v1/wills', willsRouter);
 app.use('/api/v1/contacts', contactsRouter);
 
-// 若已构建 web 端，则由同一进程托管静态站点，实现单服务部署
+// If the web client has been built, serve it from this process so one server covers both site and API
 const webDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web/dist');
 if (fs.existsSync(webDist)) {
   app.use(express.static(webDist));
