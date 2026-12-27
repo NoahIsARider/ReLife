@@ -70,17 +70,17 @@ export interface AppState {
 }
 
 export const CATEGORY_META: Record<AssetCategory, { label: string; hint: string }> = {
-  social: { label: '社交', hint: '账号、身份、创作内容' },
-  finance: { label: '金融', hint: '支付、银行卡、理财' },
-  gaming: { label: '游戏', hint: '游戏账号与虚拟道具' },
-  subscription: { label: '订阅', hint: '会员与自动续费' },
-  crypto: { label: '数字资产', hint: '钱包、私钥、链上资产' },
-  email: { label: '邮箱', hint: '主邮箱与验证入口' },
-  other: { label: '其他', hint: '云盘、工作文档等' },
+  social: { label: 'Social', hint: 'Accounts, identity, posts' },
+  finance: { label: 'Finance', hint: 'Payments, cards, savings' },
+  gaming: { label: 'Gaming', hint: 'Accounts and in-game items' },
+  subscription: { label: 'Subscriptions', hint: 'Memberships and renewals' },
+  crypto: { label: 'Crypto', hint: 'Wallets, keys, on-chain' },
+  email: { label: 'Email', hint: 'Primary inbox and recovery' },
+  other: { label: 'Other', hint: 'Cloud drives, documents' },
 };
 
 export const WILL_STATUS_META: Record<WillStatus, { label: string; tone: string }> = {
-  draft: { label: '草案', tone: 'var(--color-muted)' },
-  active: { label: '托管中', tone: 'var(--color-sage)' },
-  triggered: { label: '已触发', tone: 'var(--color-coral)' },
+  draft: { label: 'Draft', tone: 'var(--color-muted)' },
+  active: { label: 'In custody', tone: 'var(--color-sage)' },
+  triggered: { label: 'Triggered', tone: 'var(--color-coral)' },
 };

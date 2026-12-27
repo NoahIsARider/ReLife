@@ -45,25 +45,30 @@ export default function Wills() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
-          <div className="eyebrow mb-3">Will · 遗嘱与交接</div>
-          <h1 className="text-[32px] font-extrabold tracking-tight sm:text-[38px]">
-            写下来，
-            <span className="serif-italic text-coral"> 就不会忘</span>
+          <div className="eyebrow mb-3">Wills &amp; handover</div>
+          <h1 className="text-[32px] font-extrabold tracking-[-0.035em] sm:text-[40px]">
+            Write it down,
+            <span className="serif-italic text-coral"> so it isn’t lost</span>
           </h1>
-          <p className="mt-3 max-w-[560px] text-[13px] leading-relaxed text-muted">
-            每份遗嘱都包含「说给谁听的话」和「什么时候交出去」。沉默期结束后，系统会逐级提醒你的受托人。
+          <p className="mt-3 max-w-[580px] text-[13px] leading-relaxed text-muted">
+            Every will holds words for a person and a condition for delivery. When the silence window ends, your
+            trustees are notified step by step.
           </p>
         </div>
         <Btn variant="ink" onClick={() => setDraft({ ...emptyDraft })}>
-          <Plus size={14} strokeWidth={2} /> 新建遗嘱
+          <Plus size={14} strokeWidth={2} /> New will
         </Btn>
       </div>
 
       <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-3">
         {[
-          { label: '托管中', value: state.wills.filter((w) => w.status === 'active').length, hint: '沉默后自动触发' },
-          { label: '草案', value: state.wills.filter((w) => w.status === 'draft').length, hint: '尚未生效' },
-          { label: '已绑定资产', value: new Set(state.wills.flatMap((w) => w.assetIds)).size, hint: `共 ${state.assets.length} 项资产` },
+          { label: 'In custody', value: state.wills.filter((w) => w.status === 'active').length, hint: 'triggers on silence' },
+          { label: 'Drafts', value: state.wills.filter((w) => w.status === 'draft').length, hint: 'not yet in force' },
+          {
+            label: 'Assets bound',
+            value: new Set(state.wills.flatMap((w) => w.assetIds)).size,
+            hint: `${state.assets.length} in the vault`,
+          },
         ].map((s) => (
           <div key={s.label} className="bg-paper/70 px-5 py-4">
             <div className="tnum text-[26px] font-extrabold leading-none">{s.value}</div>
@@ -90,7 +95,7 @@ export default function Wills() {
                       <Tag tone={will.status === 'active' ? 'sage' : will.status === 'triggered' ? 'coral' : 'muted'}>
                         {meta.label}
                       </Tag>
-                      <span className="text-[10.5px] tracking-wide text-faint">创建于 {formatDate(will.createdAt)}</span>
+                      <span className="text-[10.5px] tracking-wide text-faint">created {formatDate(will.createdAt)}</span>
                     </div>
                     <h3 className="mt-2 text-[20px] font-bold tracking-tight">{will.title}</h3>
                   </div>
@@ -109,48 +114,43 @@ export default function Wills() {
                       })
                     }
                     className="focus-ring rounded-full p-2 text-muted transition-colors hover:bg-ink/5 hover:text-ink"
-                    aria-label="编辑"
+                    aria-label="Edit"
                   >
                     <Pencil size={14} />
                   </button>
                   <button
                     onClick={() => setDeleteTarget(will)}
                     className="focus-ring rounded-full p-2 text-muted transition-colors hover:bg-coral/10 hover:text-coral-deep"
-                    aria-label="删除"
+                    aria-label="Delete"
                   >
                     <Trash2 size={14} />
                   </button>
                 </div>
               </div>
 
-              <p className="mx-6 mt-4 line-clamp-3 whitespace-pre-line text-[12.5px] leading-[1.9] text-muted">
-                {will.message || '还没有写下正文。'}
+              <p className="mx-6 mt-4 line-clamp-3 whitespace-pre-line text-[12.5px] leading-[1.85] text-muted">
+                {will.message || 'Nothing written yet.'}
               </p>
 
               <div className="mt-5 grid gap-6 border-t border-line px-6 py-4 sm:grid-cols-[1fr_auto] sm:items-center">
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-[11.5px] text-muted">
                   <span>
-                    沉默期 <span className="tnum text-ink">{will.inactiveDays}</span> 天
+                    silence window <span className="tnum text-ink">{will.inactiveDays}</span> days
                   </span>
                   <span>
-                    已静默 <span className="tnum text-ink">{silent}</span> 天
+                    silent for <span className="tnum text-ink">{silent}</span> days
                   </span>
                   <span>
-                    关联资产 <span className="tnum text-ink">{assets.length}</span> 项
+                    assets <span className="tnum text-ink">{assets.length}</span>
                   </span>
                   <span>
-                    受托人{' '}
-                    <span className="text-ink">
-                      {contacts.length ? contacts.map((c) => c.name).join('、') : '未指定'}
-                    </span>
+                    trustees{' '}
+                    <span className="text-ink">{contacts.length ? contacts.map((c) => c.name).join(', ') : 'none'}</span>
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="h-[3px] w-24 bg-ink/10">
-                    <div
-                      className={`h-full ${ratio >= 80 ? 'bg-coral' : 'bg-sage'}`}
-                      style={{ width: `${Math.max(ratio, 2)}%` }}
-                    />
+                    <div className={`h-full ${ratio >= 80 ? 'bg-coral' : 'bg-sage'}`} style={{ width: `${Math.max(ratio, 2)}%` }} />
                   </div>
                   <span className="tnum w-9 text-right text-[11px] text-faint">{ratio}%</span>
                 </div>
@@ -162,7 +162,7 @@ export default function Wills() {
 
       {state.wills.length === 0 && (
         <div className="mt-8 border border-dashed border-line px-6 py-16 text-center text-[13px] text-muted">
-          还没有遗嘱。新建一份，写下第一句话。
+          No wills yet. Create one and write the first line.
         </div>
       )}
 
@@ -171,30 +171,30 @@ export default function Wills() {
           open
           wide
           onClose={() => setDraft(null)}
-          eyebrow={draft.id ? '编辑遗嘱' : '新建遗嘱'}
-          title={draft.id ? draft.title : '写一份新的交接安排'}
+          eyebrow={draft.id ? 'Edit will' : 'New will'}
+          title={draft.id ? draft.title : 'Write a new handover'}
           footer={
             <>
               <Btn variant="line" onClick={() => setDraft(null)}>
-                取消
+                Cancel
               </Btn>
               <Btn variant="ink" onClick={submit} disabled={!draft.title.trim()}>
-                保存
+                Save
               </Btn>
             </>
           }
         >
           <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-[1.4fr_0.6fr]">
-              <Field label="标题">
+            <div className="grid gap-4 sm:grid-cols-[1.5fr_0.7fr]">
+              <Field label="Title">
                 <TextInput
                   autoFocus
                   value={draft.title}
                   onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                  placeholder="例如：主遗嘱 · 全量交接"
+                  placeholder="e.g. Primary will · full handover"
                 />
               </Field>
-              <Field label="状态">
+              <Field label="Status">
                 <Select value={draft.status} onChange={(e) => setDraft({ ...draft, status: e.target.value as WillStatus })}>
                   {(Object.keys(WILL_STATUS_META) as WillStatus[]).map((key) => (
                     <option key={key} value={key}>
@@ -205,17 +205,17 @@ export default function Wills() {
               </Field>
             </div>
 
-            <Field label="正文" hint="写给受托人的话">
+            <Field label="Message" hint="written for the trustee">
               <TextArea
                 rows={5}
                 value={draft.message}
                 onChange={(e) => setDraft({ ...draft, message: e.target.value })}
-                placeholder="如果你在读这段话，说明我已经离开一段时间了……"
+                placeholder="If you are reading this, I have been gone for a while…"
               />
             </Field>
 
-            <Field label="沉默期" hint="连续多少天未签到后触发">
-              <div className="flex items-center gap-2">
+            <Field label="Silence window" hint="days without a check-in before it triggers">
+              <div className="flex flex-wrap items-center gap-2">
                 <TextInput
                   type="number"
                   min={1}
@@ -224,7 +224,7 @@ export default function Wills() {
                   onChange={(e) => setDraft({ ...draft, inactiveDays: Number(e.target.value) || 1 })}
                   className="w-24"
                 />
-                <span className="text-[12px] text-muted">天</span>
+                <span className="text-[12px] text-muted">days</span>
                 <div className="ml-2 flex gap-1">
                   {[7, 15, 30, 60].map((n) => (
                     <button
@@ -234,7 +234,7 @@ export default function Wills() {
                         draft.inactiveDays === n ? 'border-ink bg-ink text-ivory' : 'border-line text-muted hover:border-ink/40'
                       }`}
                     >
-                      {n} 天
+                      {n}d
                     </button>
                   ))}
                 </div>
@@ -243,7 +243,7 @@ export default function Wills() {
 
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <div className="mb-2 text-[12px] font-medium text-ink-soft">交付哪些资产</div>
+                <div className="mb-2 text-[12px] font-medium text-ink-soft">Which assets are released</div>
                 <div className="max-h-[190px] space-y-px overflow-y-auto border border-line">
                   {state.assets.map((asset) => {
                     const on = draft.assetIds.includes(asset.id);
@@ -256,14 +256,14 @@ export default function Wills() {
                         }`}
                       >
                         <span className="truncate">{asset.name}</span>
-                        <span className={`text-[10px] ${on ? 'text-coral-deep' : 'text-faint'}`}>{on ? '已绑定' : '绑定'}</span>
+                        <span className={`text-[10px] ${on ? 'text-coral-deep' : 'text-faint'}`}>{on ? 'bound' : 'bind'}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
               <div>
-                <div className="mb-2 text-[12px] font-medium text-ink-soft">交付给谁</div>
+                <div className="mb-2 text-[12px] font-medium text-ink-soft">Who receives them</div>
                 <div className="space-y-px border border-line">
                   {state.contacts.map((contact) => {
                     const on = draft.contactIds.includes(contact.id);
@@ -279,7 +279,7 @@ export default function Wills() {
                           {contact.name}
                           <span className="ml-1.5 text-[10px] text-faint">{contact.relationship}</span>
                         </span>
-                        <span className={`text-[10px] ${on ? 'text-[#6f7d5f]' : 'text-faint'}`}>{on ? '已选择' : '选择'}</span>
+                        <span className={`text-[10px] ${on ? 'text-[#6f7d5f]' : 'text-faint'}`}>{on ? 'chosen' : 'choose'}</span>
                       </button>
                     );
                   })}
@@ -293,12 +293,12 @@ export default function Wills() {
       <Modal
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
-        eyebrow="删除确认"
-        title={`删除「${deleteTarget?.title ?? ''}」？`}
+        eyebrow="Delete"
+        title={`Delete “${deleteTarget?.title ?? ''}”?`}
         footer={
           <>
             <Btn variant="line" onClick={() => setDeleteTarget(null)}>
-              保留
+              Keep it
             </Btn>
             <Btn
               variant="coral"
@@ -307,12 +307,14 @@ export default function Wills() {
                 setDeleteTarget(null);
               }}
             >
-              确认删除
+              Delete
             </Btn>
           </>
         }
       >
-        <p className="text-[13px] leading-relaxed text-ink-soft">删除后这份嘱托将不再被触发，正文也无法恢复。</p>
+        <p className="text-[13px] leading-relaxed text-ink-soft">
+          This will stops being triggered, and its words cannot be recovered.
+        </p>
       </Modal>
     </div>
   );

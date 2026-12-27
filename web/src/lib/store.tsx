@@ -67,14 +67,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return {
           ...s,
           assets: s.assets.map((a) => (a.id === input.id ? { ...a, ...input, id: a.id } : a)),
-          activity: [log(`更新资产「${input.name}」`, 'asset'), ...s.activity],
+          activity: [log(`Updated asset “${input.name}”`, 'asset'), ...s.activity],
         };
       }
       const created: Asset = { ...input, id: uid('a'), createdAt: new Date().toISOString() };
       return {
         ...s,
         assets: [created, ...s.assets],
-        activity: [log(`新增资产「${created.name}」`, 'asset'), ...s.activity],
+        activity: [log(`Added asset “${created.name}”`, 'asset'), ...s.activity],
       };
     });
   }, []);
@@ -86,7 +86,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         ...s,
         assets: s.assets.filter((a) => a.id !== id),
         wills: s.wills.map((w) => ({ ...w, assetIds: w.assetIds.filter((x) => x !== id) })),
-        activity: target ? [log(`删除资产「${target.name}」`, 'asset'), ...s.activity] : s.activity,
+        activity: target ? [log(`Deleted asset “${target.name}”`, 'asset'), ...s.activity] : s.activity,
       };
     });
   }, []);
@@ -100,7 +100,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             wills: s.wills.map((w) =>
               w.id === input.id ? { ...w, ...input, lastActivityAt: new Date().toISOString() } : w
             ),
-            activity: [log(`更新遗嘱「${input.title}」`, 'will'), ...s.activity],
+            activity: [log(`Updated will “${input.title}”`, 'will'), ...s.activity],
           };
         }
         const created: Will = {
@@ -112,7 +112,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return {
           ...s,
           wills: [created, ...s.wills],
-          activity: [log(`创建遗嘱「${created.title}」`, 'will'), ...s.activity],
+          activity: [log(`Created will “${created.title}”`, 'will'), ...s.activity],
         };
       });
     },
@@ -125,7 +125,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return {
         ...s,
         wills: s.wills.filter((w) => w.id !== id),
-        activity: target ? [log(`删除遗嘱「${target.title}」`, 'will'), ...s.activity] : s.activity,
+        activity: target ? [log(`Deleted will “${target.title}”`, 'will'), ...s.activity] : s.activity,
       };
     });
   }, []);
@@ -136,14 +136,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return {
           ...s,
           contacts: s.contacts.map((c) => (c.id === input.id ? { ...c, ...input, id: c.id } : c)),
-          activity: [log(`更新受托人「${input.name}」`, 'contact'), ...s.activity],
+          activity: [log(`Updated trustee “${input.name}”`, 'contact'), ...s.activity],
         };
       }
       const created: Contact = { ...input, id: uid('c'), createdAt: new Date().toISOString() };
       return {
         ...s,
         contacts: [created, ...s.contacts],
-        activity: [log(`新增受托人「${created.name}」`, 'contact'), ...s.activity],
+        activity: [log(`Added trustee “${created.name}”`, 'contact'), ...s.activity],
       };
     });
   }, []);
@@ -155,7 +155,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         ...s,
         contacts: s.contacts.filter((c) => c.id !== id),
         wills: s.wills.map((w) => ({ ...w, contactIds: w.contactIds.filter((x) => x !== id) })),
-        activity: target ? [log(`移除受托人「${target.name}」`, 'contact'), ...s.activity] : s.activity,
+        activity: target ? [log(`Removed trustee “${target.name}”`, 'contact'), ...s.activity] : s.activity,
       };
     });
   }, []);
@@ -164,7 +164,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setState((s) => ({
       ...s,
       profile: { ...s.profile, lastCheckInAt: new Date().toISOString() },
-      activity: [log('安全签到 · 状态正常，托管计时已重置', 'system'), ...s.activity],
+      activity: [log('Safety check-in · status normal, custody timer reset', 'system'), ...s.activity],
     }));
   }, []);
 
@@ -174,14 +174,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const syncFromApi = useCallback(async () => {
     const base = stateRef.current.apiBase;
-    if (!base) return { ok: false, message: '请先填写后端地址，例如 http://localhost:9091' };
+    if (!base) return { ok: false, message: 'Add a backend URL first, e.g. http://localhost:9091' };
     try {
       const [assetsRes, willsRes, contactsRes] = await Promise.all([
         fetch(`${base}/api/v1/assets`),
         fetch(`${base}/api/v1/wills`),
         fetch(`${base}/api/v1/contacts`),
       ]);
-      if (!assetsRes.ok || !willsRes.ok || !contactsRes.ok) throw new Error('接口返回异常');
+      if (!assetsRes.ok || !willsRes.ok || !contactsRes.ok) throw new Error('Unexpected API response');
       const [rawAssets, rawWills, rawContacts] = await Promise.all([
         assetsRes.json(),
         willsRes.json(),
@@ -225,11 +225,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         assets,
         wills,
         contacts,
-        activity: [log(`已从后端同步：${assets.length} 项资产 / ${wills.length} 份遗嘱`, 'system'), ...s.activity],
+        activity: [log(`Synced from backend: ${assets.length} assets / ${wills.length} wills`, 'system'), ...s.activity],
       }));
-      return { ok: true, message: `同步成功：${assets.length} 项资产、${wills.length} 份遗嘱、${contacts.length} 位受托人` };
+      return { ok: true, message: `Synced: ${assets.length} assets, ${wills.length} wills, ${contacts.length} trustees` };
     } catch (err) {
-      return { ok: false, message: `同步失败：${(err as Error).message}` };
+      return { ok: false, message: `Sync failed: ${(err as Error).message}` };
     }
   }, []);
 

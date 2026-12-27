@@ -139,7 +139,7 @@ export function Modal({
             {eyebrow && <div className="eyebrow mb-1">{eyebrow}</div>}
             <h3 className="text-[19px] font-bold tracking-tight">{title}</h3>
           </div>
-          <button onClick={onClose} className="focus-ring -mr-1 -mt-1 p-1 text-muted transition-colors hover:text-ink" aria-label="关闭">
+          <button onClick={onClose} className="focus-ring -mr-1 -mt-1 p-1 text-muted transition-colors hover:text-ink" aria-label="Close">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
@@ -198,7 +198,7 @@ export function Stat({ value, label, unit, hint }: { value: ReactNode; label: st
 
 export function Importance({ value }: { value: number }) {
   return (
-    <span className="inline-flex items-center gap-[3px]" title={`重要程度 ${value}/5`}>
+    <span className="inline-flex items-center gap-[3px]" title={`Importance ${value}/5`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <span
           key={i}

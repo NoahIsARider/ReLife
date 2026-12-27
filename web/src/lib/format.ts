@@ -9,10 +9,10 @@ export function relativeTime(iso: string): string {
   if (Number.isNaN(then)) return '—';
   const diff = Date.now() - then;
   const day = 86_400_000;
-  if (diff < 60_000) return '刚刚';
-  if (diff < 3_600_000) return `${Math.floor(diff / 60_000)} 分钟前`;
-  if (diff < day) return `${Math.floor(diff / 3_600_000)} 小时前`;
-  if (diff < day * 30) return `${Math.floor(diff / day)} 天前`;
+  if (diff < 60_000) return 'just now';
+  if (diff < 3_600_000) return `${Math.floor(diff / 60_000)} min ago`;
+  if (diff < day) return `${Math.floor(diff / 3_600_000)} h ago`;
+  if (diff < day * 30) return `${Math.floor(diff / day)} d ago`;
   return formatDate(iso);
 }
 
@@ -21,7 +21,7 @@ export function daysSince(iso: string): number {
 }
 
 export function maskSecret(value: string): string {
-  if (!value) return '未填写';
+  if (!value) return 'Not set';
   if (value.length <= 4) return '••••';
   return '•'.repeat(Math.min(10, value.length));
 }
